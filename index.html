@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <style>
+        body{
+            background-color: rgb(184, 149, 155);
+            justify-content: center;
+            align-items: center;
+            display:flex;
+            
+        }
+        
+        .calculator{
+            background-color: rgb(196, 61, 83);
+            color:rgb(184, 121, 131);
+            padding: 40px;
+            width:400px;
+            height:250px;   
+            border-radius: 10px;
+            
+        }
+        button{
+            background-color: rgb(181, 171, 182);
+            color:rgb(188, 114, 126);
+            border:none;
+            padding:10px;
+            border-radius: 5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background-color: white;
+        }
+        
+        input{
+            width:50px;
+            padding:5px;
+            border-radius: 5px;
+             color:rgb(221, 48, 123);
+
+        }
+
+        #operations{
+            color:rgb(221, 48, 123);
+            width:105px;
+            height:40px;
+            padding:12x;
+            border-radius: 10px;
+        }
+        
+        #result{
+            color:aliceblue;
+            font-size: large;
+        }
+    </style>
+</head> 
+<body>
+<div class="container">
+    <div class="calculator">
+        <label>Enter First Number:</label>
+        <input type="number" id="num1"><br>
+        <br><label>Enter Second Number:</label>
+        <input type="number" id="num2"><br><br>
+        <label>Select operation:</label>
+        <select id="operations" >
+            <option value="+">Addition(+)</option>
+            <option value="-">Subtraction(-)</option>
+            <option value="*">Multiplication(*)</option>
+            <option value="/">Division(/)</option>
+
+        </select><br><br>
+        <button onclick="calculator()">Calculate</button>
+        <p id="result"></p>
+
+
+    </div>
+    </div>
+    <script>
+        function calculator(){
+        let num1=parseFloat(document.getElementById("num1").value);
+        let num2=parseFloat(document.getElementById("num2").value);
+        operator=document.getElementById("operations").value
+        let result=0;
+        if(isNaN(num1) || isNaN(num2)){
+            document.getElementById("result").innerText="Please enter both numbers.";
+            return;
+        
+        }
+
+        switch(operator){
+            case '+':
+            result=num1+num2;
+            break;
+            case '-':
+                result=num1-num2;
+                break;
+            case '*':
+                result=num1*num2;
+                break;
+            case '/':
+            if (num2===0){
+                document.getElementById("result").innerText="Can't divide by zero."
+                return;
+        
+                }
+                result=num1/num2;
+                break;
+            default:
+                result='Invalid Operator.'
+            
+        }
+        document.getElementById("result").innerHTML= `Result: ${result}`
+        }
+       
+    </script>
+    
+</body>
+</html>
